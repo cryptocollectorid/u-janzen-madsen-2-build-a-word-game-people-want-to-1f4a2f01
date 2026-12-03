@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blendsmith — Forge new words from two old ones</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <span class="brand">BLENDSMITH</span>
+    <span class="tagline">forge new words from two old ones</span>
+    <button id="mute-btn" type="button" aria-label="Toggle sound">SOUND: ON</button>
+  </header>
+
+  <!-- Start screen: title + how to play -->
+  <main>
+  <section id="screen-start" class="screen">
+    <h1 class="title">BLEND<span class="anvil">⚒</span>SMITH</h1>
+    <p class="subtitle">Two words go into the forge. One brand-new word comes out.</p>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Read the clue</strong> and the two ingredient words, e.g. <b>SMOKE + FOG</b>.</li>
+        <li><strong>Forge the blend:</strong> click letter tiles (or type) to spell the new word — <b>SMOG</b>.</li>
+        <li><strong>Submit with FORGE.</strong> Right letters in the right spots turn <span class="sw hit">green</span>;
+          right letters in the wrong spots turn <span class="sw near">amber</span>. A wrong forge costs a spark.</li>
+        <li>You have <strong>3 sparks</strong> and <strong>30 seconds</strong> per word. Forge all <strong>10 words</strong>:
+          fast forges and streaks earn bonus points.</li>
+        <li>Stuck? <strong>HINT</strong> reveals one letter for 25 points (2 per word).</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> click tiles or type letters · <kbd>Backspace</kbd> takes a letter back ·
+        <kbd>Enter</kbd> forges · <kbd>H</kbd> hints</p>
+      <p class="twist"><strong>The twist:</strong> every answer is a real portmanteau — a word welded
+        from two parents, like <i>brunch</i> (breakfast + lunch) or <i>chillax</i> (chill + relax).
+        You are not guessing a word: you are smelting one.</p>
+    </div>
+
+    <button id="start-btn" class="big-btn" type="button">START FORGING</button>
+    <p id="best-line" class="best" hidden>Best score: <b id="best-score">0</b></p>
+
+    <div class="samples">
+      <p class="samples-label">FRESH FROM THE FORGE</p>
+      <div class="samples-row">
+        <span class="sample"><b>SMOG</b> — smoke + fog</span>
+        <span class="sample"><b>BRUNCH</b> — breakfast + lunch</span>
+        <span class="sample"><b>CHILLAX</b> — chill + relax</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Play screen: one round -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="hud">
+      <span>ROUND <b id="hud-round">1/10</b></span>
+      <span>SCORE <b id="hud-score">0</b></span>
+      <span>STREAK <b id="hud-streak">×0</b></span>
+      <span class="sparks" id="hud-sparks" aria-label="Sparks left"></span>
+    </div>
+    <div class="timer"><div id="timer-fill"></div><span id="timer-text">30s</span></div>
+
+    <p class="clue-label">FORGE A WORD THAT MEANS…</p>
+    <p id="clue" class="clue"></p>
+
+    <div id="ingredients" class="ingredients"></div>
+
+    <div id="slots" class="slots" aria-label="Your word"></div>
+    <p id="round-msg" class="round-msg"></p>
+
+    <div id="feedback" class="feedback"></div>
+
+    <div id="rack" class="rack" aria-label="Letter tiles"></div>
+
+    <div class="actions">
+      <button id="forge-btn" class="big-btn" type="button">FORGE ⏎</button>
+      <button id="clear-btn" class="btn" type="button">CLEAR</button>
+      <button id="hint-btn" class="btn" type="button">HINT (−25)</button>
+    </div>
+  </section>
+
+  <!-- Round end: verdict + answer -->
+  <section id="screen-roundend" class="screen" hidden>
+    <h2 id="verdict" class="verdict"></h2>
+    <p id="verdict-sub" class="verdict-sub"></p>
+    <div id="answer-card" class="answer-card"></div>
+    <p id="gain-line" class="gain"></p>
+    <button id="next-btn" class="big-btn" type="button">NEXT WORD →</button>
+  </section>
+
+  <!-- Game over -->
+  <section id="screen-over" class="screen" hidden>
+    <h2 class="verdict">FORGE COMPLETE!</h2>
+    <p class="final-score">SCORE <b id="final-score">0</b></p>
+    <p id="final-stats" class="final-stats"></p>
+    <h3 class="forged-title">Words you forged</h3>
+    <ul id="forged-list" class="forged-list"></ul>
+    <button id="again-btn" class="big-btn" type="button">PLAY AGAIN</button>
+  </section>
+  </main>
+
+  <footer class="foot">Blendsmith — an original word game. No install, no network, just words.</footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
